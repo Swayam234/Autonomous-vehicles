@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Autonomous Vehicle System - Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Autonomous Vehicle System — Object Detection & Lane Tracking</h1>
+    </header>
+
+    <main>
+      <section class="controls">
+        <div class="upload-area" id="upload-area">
+          <h3>Upload Video</h3>
+          <input type="file" id="video-upload" accept="video/*" />
+          <button id="upload-btn">Upload</button>
+          <p>or</p>
+          <button id="webcam-btn">Use Webcam</button>
+        </div>
+
+        <div class="settings">
+          <h3>Settings</h3>
+          <label><input type="checkbox" id="toggle-detection" checked /> Object Detection</label>
+          <label><input type="checkbox" id="toggle-lane" checked /> Lane Detection</label>
+          <label>Confidence: <input type="range" id="conf-slider" min="0.1" max="0.9" step="0.05" value="0.35" /></label>
+          <button id="start-btn">Start</button>
+          <button id="stop-btn" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="videos">
+        <div class="video-panel">
+          <h4>Original</h4>
+          <video id="original-video" controls autoplay muted></video>
+        </div>
+        <div class="video-panel">
+          <h4>Processed</h4>
+          <img id="processed-video" alt="Processed frames will appear here" />
+        </div>
+      </section>
+
+      <section class="stats">
+        <h3>Statistics</h3>
+        <div id="stats-panel">
+          <p>FPS: <span id="fps">0</span></p>
+          <p>Objects: <span id="obj-count">0</span></p>
+          <p>Lane Detected: <span id="lane-detected">No</span></p>
+          <p>Lane Offset: <span id="lane-offset">0</span></p>
+        </div>
+
+        <div class="detected-objects">
+          <h4>Detected Objects</h4>
+          <table id="objects-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Class</th>
+                <th>Confidence</th>
+                <th>Distance (m)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamically populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button id="export-btn">Export Processed Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Educational prototype — not for production safety-critical use.</small>
+    </footer>
+  </div>
+
+  <!-- Scripts: type="module" for import/export -->
+  <script type="module" src="js/api-client.js"></script>
+  <script type="module" src="js/video-handler.js"></script>
+  <script type="module" src="js/detection-display.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

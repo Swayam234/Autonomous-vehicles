@@ -1,0 +1,65 @@
+/* Basic, clear styling for the demo UI */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+}
+header {
+  background: #0b4f6c;
+  color: white;
+  padding: 18px;
+  text-align: center;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+.controls {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+.upload-area, .settings {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.06);
+}
+.videos {
+  display: flex;
+  gap: 12px;
+}
+.video-panel {
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  width: 50%;
+}
+.video-panel video, .video-panel img {
+  width: 100%;
+  border-radius: 6px;
+  background: #000;
+}
+.stats {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+}
+button {
+  background: #0b4f6c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #666;
+}
+

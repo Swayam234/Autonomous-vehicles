@@ -1,0 +1,9 @@
+flask==2.2.5
+opencv-python==4.8.0.76
+ultralytics==8.0.171
+torch==2.2.0
+numpy==1.26.1
+pillow==10.1.0
+werkzeug==2.2.3
+pytest==7.4.0
+
